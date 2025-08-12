@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تولدت مبارک سارینا امانی 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff6aa5; /* صورتی اصلی */
+      --pink-light: #ffd3e6;
+      --pink-deep: #ff3d86;
+      --white: #ffffff;
+      --cream: #fff1f6;
+      --shadow: rgba(0,0,0,.14);
+      --bg: radial-gradient(1200px 800px at 50% -10%, #ffe6f2 0%, #fff 45%, #f8f8ff 100%);
+      --text: #37364a;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: "Vazirmatn", system-ui, -apple-system, Segoe UI, Tahoma, sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .stage {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 24px;
+      isolation: isolate;
+    }
+
+    /* کارت راهنما و دکمه‌ها */
+    .hud {
+      position: fixed; inset: 16px 16px auto 16px;
+      display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .badge {
+      pointer-events: auto;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,.7);
+      border: 1px solid #eee;
+      color: #444;
+      padding: 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .badge .dot { width: 10px; height: 10px; border-radius: 50%; background: #bbb; box-shadow: 0 0 0 3px rgba(0,0,0,.05) inset; }
+    .badge.listening .dot { background: #22c55e; }
+    .hud .btn {
+      pointer-events: auto;
+      appearance: none; border: none; cursor: pointer;
+      background: linear-gradient(180deg, var(--pink) 0%, var(--pink-deep) 100%);
+      color: white; font-weight: 800;
+      padding: 10px 16px; border-radius: 12px; box-shadow: 0 8px 20px rgba(255, 61, 134, .35);
+      transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .hud .btn:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(255, 61, 134, .3); }
+
+    /* سکوی کیک */
+    .cake-wrap {
+      position: relative;
+      width: min(820px, 96vw);
+      aspect-ratio: 16/10;
+      display: grid;
+      place-items: end center;
+      filter: drop-shadow(0 30px 60px rgba(255,61,134,.23)) drop-shadow(0 12px 30px rgba(0,0,0,.06));
+      transition: opacity .9s ease, transform .9s ease;
+    }
+    .cake-wrap.vanish { opacity: 0; transform: translateY(24px) scale(.98); pointer-events: none; }
+
+    /* متن‌ها بعد از خاموش شدن */
+    .reveal {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none;
+    }
+    .name {
+      font-weight: 900; font-size: clamp(28px, 5vw, 64px); letter-spacing: .5px; color: var(--pink-deep);
+      opacity: 0; transform: translateY(10px) scale(.98);
+      text-shadow: 0 6px 24px rgba(255,61,134,.22);
+      transition: opacity .9s cubic-bezier(.21,.75,.12,1), transform 1s cubic-bezier(.21,.75,.12,1);
+    }
+    .name.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* کارت پستال */
+    .card-scene {
+      margin-top: 14px;
+      perspective: 1600px;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 1s ease .1s, transform 1s ease .1s;
+    }
+    .card-scene.show { opacity: 1; transform: none; }
+
+    .card {
+      width: min(760px, 96vw);
+      height: clamp(260px, 46vw, 420px);
+      position: relative;
+      border-radius: 18px;
+      transform-style: preserve-3d;
+      background: linear-gradient(180deg, #fff 0%, #fff 38%, #fdf7fb 100%);
+      box-shadow: 0 24px 80px rgba(0,0,0,.12), 0 8px 26px rgba(255,61,134,.14);
+      overflow: hidden;
+    }
+    .fold-line {
+      position: absolute; inset: 0; width: 2px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(0,0,0,.06), rgba(255,255,255,.6) 45%, rgba(0,0,0,.06));
+      pointer-events: none; z-index: 5;
+    }
+
+    .pages { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+    .page { position: relative; padding: clamp(16px, 3vw, 28px); }
+
+    /* افکت باز شدن با سه‌بعدی: هر صفحه حول خط تا می‌چرخد */
+    .page.right { transform-origin: left center; background: linear-gradient(120deg, #fff, #fff 60%, #ffe9f3); border-left: 1px solid #ffe0ef; }
+    .page.left  { transform-origin: right center; background: linear-gradient(60deg, #fff, #fff 60%, #ffe9f3); border-right: 1px solid #ffe0ef; }
+
+    .open .page.right { animation: openRight 1100ms cubic-bezier(.2,.8,.2,1) forwards; }
+    .open .page.left  { animation: openLeft 1100ms cubic-bezier(.2,.8,.2,1) forwards; }
+
+    @keyframes openRight { from { transform: rotateY(-88deg); box-shadow: 0 0 0 rgba(0,0,0,0);} to { transform: rotateY(0); box-shadow: 10px 0 30px rgba(0,0,0,.08);} }
+    @keyframes openLeft  { from { transform: rotateY(88deg);  box-shadow: 0 0 0 rgba(0,0,0,0);} to { transform: rotateY(0); box-shadow: -10px 0 30px rgba(0,0,0,.08);} }
+
+    .page h3 { margin: 0 0 8px 0; font-weight: 900; color: var(--pink-deep); font-size: clamp(16px, 2.2vw, 22px); }
+    .poem, .message { font-size: clamp(14px, 1.9vw, 18px); line-height: 1.9; color: #444; }
+
+    .signature { position: absolute; bottom: 14px; inset-inline: 18px; font-size: 12px; opacity: .6; }
+
+    /* کانفِتی */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 12; }
+
+    /* SVG کیک */
+    svg { width: 100%; height: auto; }
+    .cake-base { filter: drop-shadow(0 20px 40px rgba(0,0,0,.12)); }
+
+    /* شمع و شعله */
+    .candle-body { rx: 5px; ry: 5px; }
+    .flame { transform-origin: center bottom; animation: flicker 900ms infinite ease-in-out; }
+    .flame-glow { filter: blur(10px); opacity: .5; animation: glow 1.2s infinite ease-in-out; }
+
+    @keyframes flicker {
+      0%   { transform: translateY(0) scale(1) skewX(0deg); opacity: .98; }
+      25%  { transform: translateY(-1px) scale(1.03,.97) skewX(2deg); opacity: .95; }
+      50%  { transform: translateY(0) scale(.98,1.03) skewX(-2deg); opacity: 1; }
+      75%  { transform: translateY(-.5px) scale(1.02,.98) skewX(1deg); opacity: .97; }
+      100% { transform: translateY(0) scale(1) skewX(0deg); opacity: .98; }
+    }
+    @keyframes glow { 0%,100%{opacity:.5} 50%{opacity:.8} }
+
+    .smoke { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(200,200,200,.7), rgba(200,200,200,.1)); pointer-events: none; filter: blur(.2px); opacity: 0; }
+    .smoke.show { animation: smokeUp 1.8s ease-out forwards; }
+    @keyframes smokeUp { from { transform: translateY(0) scale(.8); opacity: .65; } to { transform: translateY(-80px) scale(1.4); opacity: 0; } }
+
+    /* پیام ریز در پایین */
+    .footnote { position: fixed; bottom: 12px; width: 100%; text-align: center; font-size: 12px; opacity: .55; }
+
+    /* واکنش‌گرا */
+    @media (max-width: 480px){ .badge {font-size: 12px} }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="confetti"></canvas>
+
+    <div class="hud">
+      <div id="status" class="badge" aria-live="polite"><span class="dot" aria-hidden></span> اجازهٔ میکروفون لازم است – روی «شروع» بزن و سپس <strong>فوت کن</strong> ✨</div>
+      <button id="startBtn" class="btn">شروع و فعال‌کردن میکروفون 🎙️</button>
+      <button id="fallbackBlow" class="btn" title="اگر میکروفون کار نمی‌کند">فوت با کلیک 💨</button>
+    </div>
+
+    <!-- کیک تولد -->
+    <div id="cake" class="cake-wrap" aria-label="کیک تولد صورتی با ۱۹ شمع روشن">
+      <svg viewBox="0 0 900 520" role="img">
+        <defs>
+          <linearGradient id="pinkGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#ffd1e8"/>
+            <stop offset="100%" stop-color="#ff8fbf"/>
+          </linearGradient>
+          <linearGradient id="icingGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="100%" stop-color="#ffe6f3"/>
+          </linearGradient>
+          <radialGradient id="flameCore" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#fff6b8"/>
+            <stop offset="50%" stop-color="#ffd24d"/>
+            <stop offset="100%" stop-color="#ff7b1a"/>
+          </radialGradient>
+          <pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+            <rect width="10" height="10" fill="#ffd8ec"/>
+            <rect width="10" height="4" y="0" fill="#ffffff"/>
+          </pattern>
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#ff4b9a" flood-opacity=".25"/>
+          </filter>
+        </defs>
+
+        <!-- سکو -->
+        <ellipse cx="450" cy="470" rx="260" ry="24" fill="rgba(0,0,0,.06)"/>
+
+        <!-- بدنه کیک -->
+        <g class="cake-base" filter="url(#softShadow)">
+          <rect x="180" y="250" width="540" height="160" rx="22" fill="url(#pinkGrad)" />
+          <!-- لایه‌های صورتی روشن -->
+          <rect x="180" y="312" width="540" height="12" fill="#ffaad0" opacity=".6"/>
+          <rect x="180" y="346" width="540" height="10" fill="#ffaad0" opacity=".6"/>
+          <!-- قسمت بالا با خامه -->
+          <path d="M200,248 h500 a20,20 0 0 1 20,20 v8 h-540 v-8 a20,20 0 0 1 20,-20 z" fill="url(#icingGrad)" />
+          <!-- خامه‌های آویزان -->
+          <path d="M200,276 C220,310 245,310 260,280 S310,310 330,280 S375,310 395,280 S440,310 460,280 S505,310 525,280 S570,310 590,280 S635,310 655,280 S700,310 720,280 V300 H200 Z" fill="#fff" opacity=".96"/>
+        </g>
+
+        <!-- جایگاه شمع‌ها: با JS پر می‌شود -->
+        <g id="candles"></g>
+      </svg>
+    </div>
+
+    <!-- نمای پایانی -->
+    <div class="reveal">
+      <div id="name" class="name">سارینا امانی</div>
+      <div id="cardScene" class="card-scene" aria-live="polite">
+        <div id="card" class="card">
+          <div class="fold-line" aria-hidden></div>
+          <div class="pages">
+            <div class="page right">
+              <h3>برای تو</h3>
+              <div class="poem">
+                یک جهان قاصدکِ ناز به راهت باشد<br/>
+                بویِ گل، نذرِ قشنگیِ نگاهت باشد<br/>
+                و خداوند شب و روز و تمامِ لحظات<br/>
+                با همه قدرتِ خود پشت و پناهت باشد<br/>
+                تولدت مبارک 🌸
+              </div>
+              <div class="signature">— با عشق</div>
+            </div>
+            <div class="page left">
+              <h3>پیام من</h3>
+              <div class="message">
+                تولدت مبارک ⭐️ امیدوارم بهترین‌ها برات رقم بخوره
+                و هر چی آرزو داری، خاطره بشه.
+              </div>
+              <div class="signature">— از طرف کسی که خیلی دوستت داره</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">اگر میکروفون کار نکرد، از دکمه «فوت با کلیک» استفاده کن 💗</div>
+  </div>
+
+  <script>
+    // --------- پیکربندی ---------
+    const CANDLE_COUNT = 19;
+    const candleArea = document.getElementById('candles');
+    const cake = document.getElementById('cake');
+    const nameEl = document.getElementById('name');
+    const cardScene = document.getElementById('cardScene');
+    const card = document.getElementById('card');
+    const startBtn = document.getElementById('startBtn');
+    const fallbackBtn = document.getElementById('fallbackBlow');
+    const statusBadge = document.getElementById('status');
+    const confettiCanvas = document.getElementById('confetti');
+
+    // ایجاد شمع‌ها به‌صورت پویا تا کنترل‌شون ساده باشد
+    const CAKE_TOP_Y = 248; // y بالای کیک برای قرارگیری شمع‌ها
+    const leftX = 220, rightX = 680; // محدوده افقی برای پخش شمع‌ها
+
+    const candles = [];
+    for (let i = 0; i < CANDLE_COUNT; i++) {
+      const x = leftX + (i * ((rightX - leftX) / (CANDLE_COUNT - 1)));
+      const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+      group.setAttribute('transform', `translate(${x}, ${CAKE_TOP_Y - 14})`);
+
+      // بدنه شمع
+      const body = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      body.setAttribute('x', -8); body.setAttribute('y', -60);
+      body.setAttribute('width', 16); body.setAttribute('height', 60);
+      body.setAttribute('rx', 5); body.setAttribute('ry', 5);
+      body.setAttribute('fill', 'url(#stripe)');
+      body.setAttribute('class','candle-body');
+
+      // فتیله
+      const wick = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      wick.setAttribute('x', -1); wick.setAttribute('y', -66);
+      wick.setAttribute('width', 2); wick.setAttribute('height', 10);
+      wick.setAttribute('fill', '#333');
+
+      // شعله (دو لایه برای کیفیت بهتر)
+      const flameGlow = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      flameGlow.setAttribute('cx', 0); flameGlow.setAttribute('cy', -78);
+      flameGlow.setAttribute('rx', 12); flameGlow.setAttribute('ry', 16);
+      flameGlow.setAttribute('fill', 'url(#flameCore)');
+      flameGlow.setAttribute('class','flame-glow');
+
+      const flame = document.createElementNS('http://www.w3.org/2000/svg','path');
+      // شکل قطره‌ای شعله
+      flame.setAttribute('d', 'M 0 -94 C 8 -86 8 -78 0 -74 C -8 -78 -8 -86 0 -94 Z');
+      flame.setAttribute('fill', 'url(#flameCore)');
+      flame.setAttribute('class','flame');
+
+      group.appendChild(body);
+      group.appendChild(wick);
+      group.appendChild(flameGlow);
+      group.appendChild(flame);
+
+      candleArea.appendChild(group);
+
+      candles.push({ group, body, wick, flame, flameGlow, x, y: CAKE_TOP_Y - 14 });
+    }
+
+    // دود بعد از خاموش کردن
+    const smokeContainer = document.createElement('div');
+    smokeContainer.style.position = 'absolute';
+    smokeContainer.style.inset = '0';
+    smokeContainer.style.pointerEvents = 'none';
+    cake.appendChild(smokeContainer);
+
+    function spawnSmoke(x, y) {
+      const s = document.createElement('div');
+      s.className = 'smoke show';
+      s.style.left = `${x}px`; s.style.top = `${y}px`;
+      s.style.opacity = 0.65 + Math.random()*0.15;
+      smokeContainer.appendChild(s);
+      setTimeout(() => s.remove(), 1800);
+    }
+
+    // --------- میکروفون و تشخیص فوت ---------
+    let micStream, audioCtx, analyser, dataArray, rafId;
+    let blown = false;
+
+    async function initMic() {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        dataArray = new Uint8Array(analyser.fftSize);
+        source.connect(analyser);
+        statusBadge.classList.add('listening');
+        statusBadge.innerHTML = '<span class="dot"></span> در حال شنیدن... آرام فوت کن 🎂💨';
+        listen();
+      } catch (err) {
+        console.warn('Mic error', err);
+        statusBadge.classList.remove('listening');
+        statusBadge.innerHTML = 'اجازهٔ میکروفون رد شد — می‌تونی از «فوت با کلیک» استفاده کنی.';
+      }
+    }
+
+    function rms(buf){
+      let sum = 0; for (let i=0;i<buf.length;i++){ const v = (buf[i]-128)/128; sum += v*v; }
+      return Math.sqrt(sum/buf.length);
+    }
+
+    let aboveFrames = 0;
+    function listen(){
+      analyser.getByteTimeDomainData(dataArray);
+      const level = rms(dataArray);
+      // آستانهٔ حساسیت فوت (قابل تنظیم)
+      const THRESH = 0.13; // ~ 13% دامنه
+      if (level > THRESH) { aboveFrames++; } else { aboveFrames = 0; }
+      if (!blown && aboveFrames > 8) { // ~ 8 فریم ≈ 130ms
+        blowOut();
+      }
+      rafId = requestAnimationFrame(listen);
+    }
+
+    startBtn.addEventListener('click', () => {
+      startBtn.disabled = true;
+      initMic();
+    });
+
+    fallbackBtn.addEventListener('click', () => {
+      blowOut();
+    });
+
+    // --------- انیمیشن خاموش شدن شمع‌ها ---------
+    function blowOut(){
+      if (blown) return; blown = true;
+      statusBadge.innerHTML = '<span class="dot"></span> آررره! شمع‌ها خاموش شدند ✨';
+      statusBadge.classList.add('listening');
+
+      candles.forEach(c => {
+        c.flame.style.transition = 'transform .45s ease, opacity .45s ease';
+        c.flameGlow.style.transition = 'opacity .45s ease, transform .45s ease';
+        c.flame.style.transform = 'translateY(-4px) scale(.2)';
+        c.flame.style.opacity = '0';
+        c.flameGlow.style.opacity = '0';
+        c.flameGlow.style.transform = 'scale(.5)';
+
+        // چند دود رندوم
+        const svgRect = cake.getBoundingClientRect();
+        const px = svgRect.left + c.x * (svgRect.width / 900);
+        const py = svgRect.top + (c.y - 86) * (svgRect.height / 520);
+        for (let i=0;i<4;i++) {
+          const dx = (Math.random()*24 - 12);
+          const dy = (Math.random()*6 - 3);
+          setTimeout(()=>spawnSmoke(px + dx, py + dy), i*90);
+        }
+      });
+
+      // حذف کیک و نمایش بخش پایانی
+      setTimeout(()=>{
+        cake.classList.add('vanish');
+        launchConfetti(4200);
+        nameEl.classList.add('show');
+        cardScene.classList.add('show');
+        setTimeout(()=> card.classList.add('open'), 200);
+      }, 600);
+
+      // توقف شنود میکروفون
+      if (rafId) cancelAnimationFrame(rafId);
+      if (audioCtx) audioCtx.close();
+      if (micStream) micStream.getTracks().forEach(t=>t.stop());
+    }
+
+    // --------- کانفِتی صورتی/سفید ---------
+    const ctx = confettiCanvas.getContext('2d');
+    function resize(){ confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    let confettiPieces = [];
+    function makePiece(){
+      const w = confettiCanvas.width, h = confettiCanvas.height;
+      const size = 6 + Math.random()*10;
+      return {
+        x: Math.random()*w,
+        y: -20 - Math.random()*h*0.3,
+        r: Math.random()*Math.PI*2,
+        v: 40 + Math.random()*90,
+        s: size,
+        type: Math.random()>0.5 ? 'rect' : 'circle',
+        color: Math.random()>0.3 ? (Math.random()>0.5 ? '#ff6aa5' : '#ffd3e6') : '#ffffff',
+        rotSpeed: (Math.random()-.5)*2
+      };
+    }
+
+    function launchConfetti(duration=3000){
+      const start = performance.now();
+      confettiPieces = new Array(120).fill(0).map(() => makePiece());
+
+      function loop(now){
+        const t = now - start;
+        ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+        if (t < duration + 1200) {
+          // هر 200ms چند تکه جدید اضافه شود تا جریان طبیعی گردد
+          if (t < duration && Math.floor(t/200) !== Math.floor((t-16)/200)){
+            for (let i=0;i<10;i++) confettiPieces.push(makePiece());
+          }
+          const g = 0.08; // گرانش
+          confettiPieces.forEach(p=>{
+            p.y += p.v * 0.016;
+            p.x += Math.sin((p.y+p.r)*0.02) * 1.4; // نوسان افقی
+            p.v += g; p.r += p.rotSpeed*0.016;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+            ctx.globalAlpha = 0.9;
+            ctx.fillStyle = p.color;
+            if (p.type==='rect') ctx.fillRect(-p.s/2, -p.s/3, p.s, p.s*0.66);
+            else { ctx.beginPath(); ctx.arc(0,0,p.s*0.4,0,Math.PI*2); ctx.fill(); }
+            ctx.restore();
+          });
+          confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
+          requestAnimationFrame(loop);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // در برخی مرورگرها نیاز به تعامل کاربر برای رندر صوت است
+    if ('mediaDevices' in navigator) {
+      statusBadge.setAttribute('title', 'برای فعال‌سازی، روی شروع بزن.');
+    } else {
+      statusBadge.innerText = 'این مرورگر از میکروفون پشتیبانی نمی‌کند — از «فوت با کلیک» استفاده کن.';
+    }
+  </script>
+</body>
+</html>
